@@ -115,6 +115,7 @@ description: 議事録・調査メモ・資料（Notionページ、PDF、Excel�
 | ★確度 | `span.conf.hi/.md/.lo` |
 | ★出典番号 | `sup.cite > a[href=#S1]` と付録の `li id="S1"` |
 | ★変更履歴 | `.card.chg` |
+| ★更新箇所の色分け | 版を上げたら、追加・更新した要素に `class="upd"`（文の一部なら `span.upd`、節ごとなら `div.upd` で囲む）。「前回からの変更」カードに凡例と切り替え `<div class="updkey"><span class="sw">この色の文字</span>が、v○で追加・更新した部分です。<label><input type="checkbox" id="updtoggle" checked>色分けを表示</label></div>` を置く。前の版の色分けは外す。1ページ要約は色分けしない |
 | ★試算スライダー | `.calc`（書き方は report-formats の4章）。前提が2つ以上不確かな計算に付ける |
 | ★コールアウト | `.callout`（注意）／`.callout.info`（補足） |
 | ★スライド表示 | 共通の部品で自動的に付く。右下の「スライド表示」で、表紙・導入・章の頭・各節が1枚ずつになる（← →、Escで終了） |

@@ -263,6 +263,19 @@ body.slide-mode .slidebar{display:flex;position:fixed;left:0;right:0;bottom:0;z-
 .adr dl>dt:last-of-type,.adr dl>dd:last-of-type{border-bottom:none}
 @media (max-width:960px){ .adr dl{grid-template-columns:1fr} .adr dt{border-bottom:none;padding-bottom:0} .adr dd{padding-left:0} }
 @media print{ .adr{break-inside:avoid} }
+
+/* ===== 更新箇所の色分け（版を上げたときの追加・更新箇所） ===== */
+:root{--upd:#0E7A5A;--upd-on-dark:#7FE3C3;--upd-bg:#E6F5EF}
+.upd,.upd :is(p,li,td,th,h3,h4,dd,dt,b,.l,.v,.d,.val,label,small,span.t,summary,a){color:var(--upd)}
+.card.dark .upd,.card.dark .upd :is(li,b){color:var(--upd-on-dark)}
+nav.toc a.upd{color:var(--upd)}
+.updkey{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.updkey .sw{display:inline-block;padding:2px 8px;border-radius:3px;background:var(--upd-bg);color:var(--upd);font-weight:700}
+.updkey label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+body.no-upd .upd,body.no-upd .upd :is(p,li,td,th,h3,h4,dd,dt,b,.l,.v,.d,.val,label,small,span.t,summary,a),body.no-upd nav.toc a.upd{color:inherit}
+body.no-upd nav.toc a.upd{color:var(--muted)}
+body.no-upd .card.dark .upd{color:inherit}
+@media print{ .updkey label{display:none} }
 </style>
 </head>
 <body>
@@ -519,7 +532,7 @@ body.slide-mode .slidebar{display:flex;position:fixed;left:0;right:0;bottom:0;z-
       if(el.tagName==='SECTION'&&el.classList.contains('ch')){
         var kids=Array.prototype.slice.call(el.children), cur=null;
         kids.forEach(function(k){
-          if(!cur||k.tagName==='H3'){ cur=document.createElement('div'); cur.className='unit'; el.insertBefore(cur,k); units.push(cur); }
+          if(!cur||k.tagName==='H3'||(k.firstElementChild&&k.firstElementChild.tagName==='H3')){ cur=document.createElement('div'); cur.className='unit'; el.insertBefore(cur,k); units.push(cur); }
           cur.appendChild(k);
         });
       }
@@ -545,6 +558,10 @@ body.slide-mode .slidebar{display:flex;position:fixed;left:0;right:0;bottom:0;z-
   });
   window.addEventListener('beforeprint',function(){ document.body.classList.remove('slide-mode'); });
 })();
+</script>
+<script>
+/* 更新箇所の色分け：#updtoggle のチェックを外すと、色分けを消す */
+(function(){var c=document.getElementById('updtoggle');if(!c)return;c.addEventListener('change',function(){document.body.classList.toggle('no-upd',!c.checked);});})();
 </script>
 
 </body>

@@ -41,7 +41,7 @@
       if(el.tagName==='SECTION'&&el.classList.contains('ch')){
         var kids=Array.prototype.slice.call(el.children), cur=null;
         kids.forEach(function(k){
-          if(!cur||k.tagName==='H3'){ cur=document.createElement('div'); cur.className='unit'; el.insertBefore(cur,k); units.push(cur); }
+          if(!cur||k.tagName==='H3'||(k.firstElementChild&&k.firstElementChild.tagName==='H3')){ cur=document.createElement('div'); cur.className='unit'; el.insertBefore(cur,k); units.push(cur); }
           cur.appendChild(k);
         });
       }
@@ -67,4 +67,8 @@
   });
   window.addEventListener('beforeprint',function(){ document.body.classList.remove('slide-mode'); });
 })();
+</script>
+<script>
+/* 更新箇所の色分け：#updtoggle のチェックを外すと、色分けを消す */
+(function(){var c=document.getElementById('updtoggle');if(!c)return;c.addEventListener('change',function(){document.body.classList.toggle('no-upd',!c.checked);});})();
 </script>
