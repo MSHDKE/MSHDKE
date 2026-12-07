@@ -257,9 +257,7 @@ AI写真の「次の波」として、AI動画生成(Higgsfield: 年換算売上
 - Higgsfield の粗利率・純損益、Suno の損益は非開示。
 - 日本発のAI動画/AI音楽の消費者サービスで同種のトラクションを示す企業は、今回調査していない(検索枠の制約)。
 
----
-
-## 補足: 2025〜2026年の新しいシグナルとリスク(パターン別、上記と重複しないもの)
+### 補足(4パターン共通): 2025〜2026年の新しいシグナルとリスク(上記と重複しないもの)
 
 - ショートドラマ: 日本でも「国内発No.1」を emole と FLASH が別指標で同時に主張しており、国内首位は未確定。FLASH は設立2年で Sony Innovation Fund を含む約13億円を集め、AIプロダクトと出版へ多角化 — [PR TIMES FLASH](https://prtimes.jp/main/html/rd/p/000000010.000151405.html) / [PR TIMES emole](https://prtimes.jp/main/html/rd/p/000000172.000039336.html)
 - ショートドラマ: Holywater は広告付き無料(Freebits)とAI生成(My Muse)を自社内に持ち、話課金一本足から分散 — [tech.eu](https://tech.eu/2026/01/16/holywater-secures-22m-to-expand-mobile-microdrama-content/)
